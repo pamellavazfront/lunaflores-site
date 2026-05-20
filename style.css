@@ -1,0 +1,223 @@
+body {
+    margin: 0;
+    font-family: 'Alegreya Sans', sans-serif;
+    background-color: #fffafc;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.logo {
+    margin: 0;
+    font-family: 'Libre Baskerville', serif;
+    color: #7a1f2b;
+    font-size: 28px;
+}
+
+.menu {
+    display: flex;
+}
+
+.menu a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #7a1f2b;
+}
+
+.banner {
+    position: relative;
+}
+
+.banner-img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+}
+
+.banner::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    top: 0;
+    left: 0;
+}
+
+.banner-texto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+
+.banner-texto h2 {
+    font-size: 48px;
+    margin: 0;
+    font-family: 'Libre Baskerville', serif;
+}
+
+.banner-texto p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.banner-texto button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background-color: #7a1f2b;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.banner-texto button:hover {
+    background-color: #5c1620;
+}
+
+.titulo {
+    text-align: center;
+    margin-top: 50px;
+    font-family: 'Libre Baskerville', serif;
+    color: #333;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.info {
+    padding: 15px;
+}
+
+.info p {
+    margin: 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.info span {
+    display: block;
+    margin-top: 5px;
+    color: #7a1f2b;
+    font-weight: bold;
+}
+
+.info button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    background-color: #7a1f2b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.info button:hover {
+    background-color: #5c1620;
+}
+
+.carrinho {
+    padding: 40px;
+    background-color: #fff;
+}
+
+.carrinho h2 {
+    text-align: center;
+    font-family: 'Libre Baskerville', serif;
+}
+
+#carrinho {
+    margin-top: 20px;
+}
+
+#carrinho div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5e6e8;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+#carrinho button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    border: none;
+    background-color: #7a1f2b;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#total {
+    margin-top: 20px;
+    text-align: right;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.personalizado {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f5e6e8;
+}
+
+.personalizado h2 {
+    font-family: 'Libre Baskerville', serif;
+}
+
+.personalizado button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #7a1f2b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.personalizado button:hover {
+    background-color: #5c1620;
+}
