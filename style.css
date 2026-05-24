@@ -350,6 +350,157 @@ label {
     background-color: #7a1f2b;
     color: white;
 }
+.carrinho {
+    padding: 80px 50px;
+    background: linear-gradient(180deg, #fffafc 0%, #fdf1f4 100%);
+}
+
+.carrinho h2 {
+    text-align: center;
+    font-size: 42px;
+    color: #7a1f2b;
+    margin-bottom: 15px;
+    font-family: 'Libre Baskerville', serif;
+}
+
+.carrinho h3 {
+    text-align: center;
+    color: #7a1f2b;
+    margin-bottom: 20px;
+}
+
+#carrinho {
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+#carrinho div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: white;
+
+    padding: 18px 22px;
+
+    margin-bottom: 15px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 20px rgba(122, 31, 43, 0.08);
+}
+
+#carrinho button {
+    border: none;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+
+    background-color: #7a1f2b;
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+#carrinho button:hover {
+    background-color: #5c1620;
+}
+
+#total {
+    display: block;
+
+    max-width: 850px;
+
+    margin: 0 auto 35px auto;
+
+    padding: 18px;
+
+    text-align: center;
+
+    font-size: 28px;
+
+    color: #7a1f2b;
+
+    background-color: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 20px rgba(122, 31, 43, 0.08);
+}
+
+.carrinho label {
+    display: block;
+
+    max-width: 850px;
+
+    margin: 0 auto 8px auto;
+
+    font-weight: 600;
+}
+
+.carrinho input,
+.carrinho select,
+.carrinho textarea {
+    display: block;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto 20px auto;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    border: 1px solid #e7c9cf;
+
+    font-family: inherit;
+}
+
+.carrinho textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.carrinho button[type="button"] {
+    display: block;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 30px auto 0 auto;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background-color: #7a1f2b;
+
+    color: white;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.carrinho button[type="button"]:hover {
+    background-color: #5c1620;
+}
+
+#camposEntrega,
+#camposRetirada {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
 
 .btn-detalhes:hover {
     background-color: #ddb7bf;
@@ -477,4 +628,48 @@ label {
     .banner-texto p {
         font-size: 22px;
     }
+
+    
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 24px 60px;
+
+    background-color: white;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 48px;
+    font-family: 'Libre Baskerville', serif;
+    color: #7a1f2b;
+
+    margin: 0;
+}
+
+.menu {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+.menu a {
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #333;
+}
+
+.logo {
+    font-size: 48px !important;
+}
+
+.menu a {
+    font-size: 18px !important;
+}
+
 }

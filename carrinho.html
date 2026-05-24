@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floricultura - Carrinho</title>
+     <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;700&family=Dancing+Script&family=Libre+Baskerville&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h1 class="logo">Luna Flores</h1>
+
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="buque-tradic.html">Buquês tradicionais</a>
+        <a href="dia-dos-namorados.html">Dia dos Namorados</a>
+        <a href="personalize.html">Personalize</a>
+        <a href="carrinho.html">Carrinho</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="carrinho">
+
+    <h2>Seu carrinho:</h2>
+
+    <div id="carrinho"></div>
+
+    <h3>
+        <span id="total">Total: R$ 0</span>
+    </h3>
+
+    <h3>Dados do pedido</h3>
+
+    <label for="cliente">Seu nome completo</label>
+    <input
+        type="text"
+        id="cliente"
+        placeholder="Digite aqui"
+    >
+
+    <label for="tipoEntrega">Tipo de entrega</label>
+
+    <select
+        id="tipoEntrega"
+        onchange="mostrarCampos()"
+    >
+        <option value="">Escolha:</option>
+        <option value="entrega">Entrega</option>
+        <option value="retirada">Retirada no local</option>
+    </select>
+
+    <div
+        id="camposEntrega"
+        style="display: none;"
+    >
+
+        <label for="endereco">Endereço completo</label>
+        <input
+            type="text"
+            id="endereco"
+            placeholder="Digite aqui"
+        >
+
+        <label for="bairro">Bairro</label>
+        <input
+            type="text"
+            id="bairro"
+            placeholder="Digite aqui"
+        >
+
+        <label for="maps">Link do Google Maps</label>
+        <input
+            type="text"
+            id="maps"
+            placeholder="Cole o link aqui"
+        >
+
+        <label for="referencia">Ponto de referência</label>
+        <input
+            type="text"
+            id="referencia"
+            placeholder="Ex: perto da praça"
+        >
+
+    </div>
+
+    <div
+        id="camposRetirada"
+        style="display: none;"
+    >
+
+        <label for="horarioRetirada">Escolha o horário</label>
+
+        <select id="horarioRetirada">
+
+            <option value="">Escolha o horário</option>
+            <option>A partir das 08:00</option>
+            <option>A partir das 09:00</option>
+            <option>A partir das 10:00</option>
+            <option>A partir das 11:00</option>
+            <option>A partir das 14:00</option>
+            <option>A partir das 15:00</option>
+            <option>A partir das 16:00</option>
+            <option>A partir das 17:00</option>
+            <option>A partir das 18:00</option>
+            <option>A partir das 19:00</option>
+            <option>A partir das 20:00</option>
+
+        </select>
+
+    </div>
+
+    <label for="observacao">Alguma observação?</label>
+
+    <textarea
+        id="observacao"
+        placeholder="Digite aqui"
+    ></textarea>
+
+    <button
+        type="button"
+        onclick="finalizarPedido()"
+    >
+        Finalizar Pedido
+    </button>
+
+</section>
+
+</main>
+
+<script>
+let carrinho = [];
+
+function adicionarCarrinho(nome, preco) {
+    const item = carrinho.find(p => p.nome === nome);
+
+    if (item) {
+        item.qtd++;
+    } else {
+        carrinho.push({ nome, preco, qtd: 1 });
+    }
+
+    atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+    const div = document.getElementById("carrinho");
+    const totalEl = document.getElementById("total");
+
+    div.innerHTML = "";
+    let total = 0;
+
+    carrinho.forEach((produto, index) => {
+        total += produto.preco * produto.qtd;
+
+        div.innerHTML += `
+            <div>
+                ${produto.nome} - R$ ${produto.preco} x ${produto.qtd}
+                <button onclick="aumentar(${index})">+</button>
+                <button onclick="diminuir(${index})">-</button>
+            </div>
+        `;
+    });
+
+    totalEl.innerText = "Total: R$ " + total;
+}
+
+function aumentar(index) {
+    carrinho[index].qtd++;
+    atualizarCarrinho();
+}
+
+function diminuir(index) {
+    carrinho[index].qtd--;
+
+    if (carrinho[index].qtd <= 0) {
+        carrinho.splice(index, 1);
+    }
+
+    atualizarCarrinho();
+}
+
+async function finalizarPedido() {
+
+    if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+    }
+
+    const pedido = {
+        cliente: document.getElementById("cliente").value,
+        produto: carrinho.map(item => item.nome).join(", "),
+        endereco: document.getElementById("endereco").value,
+        status: "Em preparação"
+    };
+
+    console.log(pedido);
+
+    try {
+
+        const resposta = await fetch("http://localhost:8080/pedidos", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(pedido)
+        });
+
+        console.log("STATUS:", resposta.status);
+
+        const dados = await resposta.json();
+
+        console.log(dados);
+
+        alert("Pedido enviado com sucesso!");
+
+        carrinho = [];
+        atualizarCarrinho();
+
+    } catch (erro) {
+
+        console.error("ERRO COMPLETO:", erro);
+
+        alert("Erro ao enviar pedido");
+
+    }
+}
+</script>
+
+</body>
+</html>
