@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Luna Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="logo">
+                <h1>Luna</h1>
+                <p>FLOWER ADMIN</p>
+            </div>
+
+            <nav>
+                <a href="#" class="active">🏠 Dashboard</a>
+                <a href="#">📦 Pedidos</a>
+                <a href="#">🌸 Produtos</a>
+                <a href="#">👥 Clientes</a>
+                <a href="#">📊 Relatórios</a>
+            </nav>
+
+        </div>
+
+        <div class="profile-box">
+
+            <div class="avatar">
+                JA
+            </div>
+
+            <div class="profile-info">
+                <h3>João Arthur</h3>
+                <p>Administrador</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <div class="flower flower1"></div>
+<div class="flower flower2"></div>
+<div class="flower flower3"></div>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div class="search-wrapper">
+
+                <span class="search-icon">🔍</span>
+
+                <input
+                    type="text"
+                    placeholder="Pesquisar pedidos..."
+                    class="search-input"
+                >
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="notif-badge">
+                    🔔
+                    <span class="badge-number">3</span>
+                </div>
+
+                <button class="logout-btn">
+                    Sair
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+
+            <h1>Painel Administrativo</h1>
+
+            <p>
+                Gerencie pedidos, estoque e clientes da Luna Flores.
+            </p>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard-layout">
+
+            <!-- LEFT -->
+            <div class="left-column">
+
+                <!-- CARDS -->
+                <div class="cards-grid">
+
+                    <div class="card-kpi">
+
+                        <div class="card-icon-box pink-bg">
+                            🌸
+                        </div>
+
+                        <div class="card-data">
+                            <span>Pedidos Hoje</span>
+                            <h2>24</h2>
+                            <p class="growth-up">+12%</p>
+                        </div>
+
+                    </div>
+
+                    <div class="card-kpi">
+
+                        <div class="card-icon-box gold-bg">
+                            💰
+                        </div>
+
+                        <div class="card-data">
+                            <span>Faturamento</span>
+                            <h2>R$ 2.450</h2>
+                            <p class="growth-up">+8%</p>
+                        </div>
+
+                    </div>
+
+                    <div class="card-kpi">
+
+                        <div class="card-icon-box green-bg">
+                            📦
+                        </div>
+
+                        <div class="card-data">
+                            <span>Produtos</span>
+                            <h2>112</h2>
+                            <p class="growth-up">+4%</p>
+                        </div>
+
+                    </div>
+
+                    <div class="card-kpi">
+
+                        <div class="card-icon-box red-bg">
+                            🚚
+                        </div>
+
+                        <div class="card-data">
+                            <span>Entregas</span>
+                            <h2>18</h2>
+                            <p class="growth-up">+10%</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <h3>Pedidos Recentes</h3>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Produto</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>#1024</td>
+                                <td>Pamella</td>
+                                <td>Buquê Rosas</td>
+                                <td>
+                                    <span class="badge badge-prep">
+                                        Preparando
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>#1025</td>
+                                <td>João</td>
+                                <td>Lírios</td>
+                                <td>
+                                    <span class="badge badge-way">
+                                        Entrega
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>#1026</td>
+                                <td>Maria</td>
+                                <td>Tulipas</td>
+                                <td>
+                                    <span class="badge badge-done">
+                                        Finalizado
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="right-column">
+
+                <div class="side-panel-card">
+
+                    <h3>Atalhos</h3>
+
+                    <ul class="shortcut-list">
+
+                        <li>
+                            Novo Pedido
+                            <span>→</span>
+                        </li>
+
+                        <li>
+                            Adicionar Produto
+                            <span>→</span>
+                        </li>
+
+                        <li>
+                            Relatório
+                            <span>→</span>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
